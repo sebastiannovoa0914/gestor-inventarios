@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario - Roomify</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .btn-agregar, .btn-volver {
+            color: white;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .btn-agregar {
+            background: linear-gradient(45deg, #2575fc, #6a11cb);
+        }
+
+        .btn-volver {
+            background: linear-gradient(45deg, #28a745, #218838);
+        }
+
+        .btn-agregar:hover, .btn-volver:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        table th, table td {
+            text-align: center;
+            vertical-align: middle !important;
+        }
+
+        .acciones a {
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Mi Inventario</h2>
+
+    <!-- Botones: Volver al Inicio y Agregar Producto -->
+    <div class="text-right" style="margin-bottom: 15px;">
+        <a th:href="@{ / }" class="btn btn-volver">← Volver al Inicio</a>
+        <a th:href="@{/inventario/nuevo}" class="btn btn-agregar">+ Agregar Producto</a>
+    </div>
+
+    <!-- Tabla de inventario -->
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Cantidad</th>
+                    <th>Precio</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Thymeleaf: iterar sobre los productos del usuario -->
+                <tr th:each="producto, iterStat : ${inventario}">
+                    <td th:text="${iterStat.index + 1}">1</td>
+                    <td th:text="${producto.nombre}">Producto 1</td>
+                    <td th:text="${producto.descripcion}">Descripción del producto</td>
+                    <td th:text="${producto.cantidad}">10</td>
+                    <td th:text="${producto.precioTotal}">100.00</td>
+                    <td class="acciones">
+                        <a th:href="@{/inventario/editar/{id}(id=${producto.id})}" class="btn btn-warning btn-sm">Editar</a>
+                        <a th:href="@{/inventario/eliminar/{id}(id=${producto.id})}" class="btn btn-danger btn-sm">Eliminar</a>
+                    </td>
+                </tr>
+                <!-- Si no hay productos -->
+                <tr th:if="${#lists.isEmpty(inventario)}">
+                    <td colspan="6">No hay productos en tu inventario.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+</body>
+</html>
